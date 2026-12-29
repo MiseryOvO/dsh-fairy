@@ -1,0 +1,69 @@
+{
+  "name": "dsh-fairy",
+  "version": "1.1.0",
+  "description": "Personal fork of dsh-fairy-zzz updated for DSH 0.4.1: Zenless Zone Zero Fairy skin for the DSH Web UI (H.D.D boot animation, animated eye core with usage bubble, time-of-day greeting, idle/thinking states, optional local GPT-SoVITS voice) plus a full-featured Fairy agent mode preset aligned with DSH 0.4.1 ptc.",
+  "author": "MiseryOvO",
+  "contributors": [
+    {
+      "name": "AssassinVIX",
+      "url": "https://github.com/AssassinVIX/fairy-zzz-plugin"
+    }
+  ],
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MiseryOvO/dsh-fairy.git"
+  },
+  "homepage": "https://github.com/MiseryOvO/dsh-fairy#readme",
+  "bugs": {
+    "url": "https://github.com/MiseryOvO/dsh-fairy/issues"
+  },
+  "engines": {
+    "dsh": "^0.4.1-alpha.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "theme",
+    "skin",
+    "zenless-zone-zero",
+    "fairy",
+    "tts"
+  ],
+  "icon": "assets/icon-180.png",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./assets/icon-180.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "assets",
+    "presets",
+    "screenshots",
+    "screenshots.json",
+    "icon.svg",
+    "install-windows.ps1",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE-fairy-dsh.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}

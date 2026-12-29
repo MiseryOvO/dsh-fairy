@@ -1,0 +1,8 @@
+node_modules/
+cache/
+diag/
+voice-home.txt
+*.tgz
+dist/
+*.log
+.DS_Store
