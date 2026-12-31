@@ -1,12 +1,13 @@
-# dsh-fairy · Fairy Ⅲ · 绝区零 H.D.D 皮肤
+# dsh-fairy-plugin · Fairy Ⅲ · 绝区零 H.D.D 皮肤
 
 **中文** · [English](#english)
 
 把 DeepSeek Harness 的 Web 界面换成《绝区零》Fairy 的 H.D.D 终端：满屏开机动画 → 居中问好 → 收成会话区左侧的常驻眼徽，并可用本地 GPT-SoVITS 的 Fairy 音色把回复念出来。
 
-> **关于本仓库**：这是 [AssassinVIX/fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin) 的个人维护分支，发布名 `dsh-fairy`，已适配 DeepSeek Harness 0.4.1：移除 DSH 0.3.0 起已删除的 workflow 引擎引用，并把「Fairy 模式」预设对齐到官方 0.4.1 的 `ptc` 工具集。原作者与 Fairy-DSH 项目的署名见「致谢与许可」。
->
-> **npm 状态**：npm 公共包名 `dsh-fairy` 已被其他维护者占用，本仓库暂时只通过 GitHub 分发；后续若发布 npm 会改用可用包名并在此更新。
+> 
+> **关于本仓库**：这是 [AssassinVIX/fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin) 的个人维护分支，npm 包名 `dsh-fairy-plugin`，已适配 DeepSeek Harness 0.4.1：移除 DSH 0.3.0 起已删除的 workflow 引擎引用，并把「Fairy 模式」预设对齐到官方 0.4.1 的 `ptc` 工具集。原作者与 Fairy-DSH 项目的署名见「致谢与许可」。
+> 
+> **npm 包名**：`dsh-fairy-plugin`。公共包名 `dsh-fairy` 已被其他维护者占用，因此本仓库改用 `dsh-fairy-plugin`；运行时皮肤 id、路由和本地偏好保持不变。
 
 ![开机动画](screenshots/01-boot.png)
 ![居中问好](screenshots/02-greet.png)
@@ -57,7 +58,7 @@ plugin_manager install_bundle  target=<克隆下来的目录>
 ```yaml
 - insert:
     - id: dsh-fairy-skin
-      name: 'dsh-fairy'
+      name: 'dsh-fairy-plugin'
 
 - insert:
     - id: preset-fairy
@@ -74,9 +75,9 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1            # 装
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -Uninstall  # 卸
 ```
 
-脚本会自己找 profile、把插件放进 `node_modules\dsh-fairy`、补 patch、把浅色主题改成深色。不放心脚本改文件的话用方式一/二。
+脚本会自己找 profile、把插件放进 `node_modules\dsh-fairy-plugin`、补 patch、把浅色主题改成深色。不放心脚本改文件的话用方式一/二。
 
-> **从旧插件 `dsh-fairy-zzz` 迁移**：本包更名为 `dsh-fairy`，皮肤配置 id 从 `fairy-zzz-skin` 改为 `dsh-fairy-skin`。如果还装着旧包，请先卸载旧包（从 profile 的 bundle 列表移除并删除 `node_modules\dsh-fairy-zzz`），再安装本包；如果 profile patch 里已经单独声明了 `preset-fairy` 覆盖行（例如保留 `inject: [ biliBasicCompactionPolicy ]`），保留那一行即可，不要重复插入整段预设。
+> **从旧插件迁移**：本包沿用皮肤配置 id `dsh-fairy-skin` 与预设 id `preset-fairy`。如果还装着最早的 `dsh-fairy-zzz`，请先卸载旧包（从 profile 的 bundle 列表移除并删除 `node_modules\dsh-fairy-zzz`），再安装本包；如果 profile patch 里已经单独声明了 `preset-fairy` 覆盖行（例如保留 `inject: [ biliBasicCompactionPolicy ]`），保留那一行即可，不要重复插入整段预设。此前从 GitHub Release `v1.1.0` 安装的 `dsh-fairy` 包，请改用新包 `dsh-fairy-plugin`（npm 包名或 `v1.1.1` 的 Release 压缩包）替换，避免 profile 同时引用两个包。
 
 
 ## 「Fairy 模式」预设（随插件安装）
@@ -207,9 +208,9 @@ A **Fairy Ⅲ · Zenless Zone Zero H.D.D skin** for DeepSeek Harness.
 
 It turns the DSH web interface into Fairy's H.D.D terminal: a full-screen boot animation, then a centered greeting, then the emblem tucks itself into a permanent eye badge at the left edge of the conversation area — and replies can be read aloud in a local GPT-SoVITS Fairy voice.
 
-> **About this repository**: This is a personal fork of [AssassinVIX/fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin), published as `dsh-fairy` and updated for DeepSeek Harness 0.4.1. It drops the workflow-engine references removed in DSH 0.3.0 and aligns the "Fairy mode" preset with the official 0.4.1 `ptc` toolset. The original author and Fairy-DSH credits are kept under "Credits & license".
+> **About this repository**: This is a personal fork of [AssassinVIX/fairy-zzz-plugin](https://github.com/AssassinVIX/fairy-zzz-plugin), using the npm package name `dsh-fairy-plugin` and updated for DeepSeek Harness 0.4.1. It drops the workflow-engine references removed in DSH 0.3.0 and aligns the "Fairy mode" preset with the official 0.4.1 `ptc` toolset. The original author and Fairy-DSH credits are kept under "Credits & license".
 >
-> **npm status**: The public npm name `dsh-fairy` is already owned by another maintainer, so this fork is currently distributed through GitHub only. If it is published to npm later, an available package name will be used and documented here.
+> **npm package name**: `dsh-fairy-plugin`. The public `dsh-fairy` npm name is already owned by another maintainer, so this fork uses `dsh-fairy-plugin`; the runtime skin id, routes and browser preferences are unchanged.
 
 ![Boot animation](screenshots/01-boot.png)
 ![Centered greeting](screenshots/02-greet.png)
@@ -258,7 +259,7 @@ Merge **both** `insert` blocks from `cordis.patch.yml` into your profile patch (
 ```yaml
 - insert:
     - id: dsh-fairy-skin
-      name: 'dsh-fairy'
+      name: 'dsh-fairy-plugin'
 
 - insert:
     - id: preset-fairy
@@ -275,9 +276,9 @@ powershell -ExecutionPolicy Bypass -File .\install-windows.ps1            # inst
 powershell -ExecutionPolicy Bypass -File .\install-windows.ps1 -Uninstall  # uninstall
 ```
 
-The script finds your profile, copies the plugin into `node_modules\dsh-fairy`, adds the patch and switches a light theme to dark. If you would rather not let a script edit files, use option 1 or 2.
+The script finds your profile, copies the plugin into `node_modules\dsh-fairy-plugin`, adds the patch and switches a light theme to dark. If you would rather not let a script edit files, use option 1 or 2.
 
-> **Migrating from the old `dsh-fairy-zzz` plugin**: this package is now named `dsh-fairy`, and its skin row id changed from `fairy-zzz-skin` to `dsh-fairy-skin`. If the old bundle is still installed, uninstall it first (remove it from the profile's bundle list and delete `node_modules\dsh-fairy-zzz`), then install this package. If your profile patch already declares `preset-fairy` as an override (for example, to keep `inject: [ biliBasicCompactionPolicy ]`), leave that row alone rather than duplicating the full preset block.
+> **Migrating from older installs**: this package keeps the `dsh-fairy-skin` skin row id and the `preset-fairy` preset id. If the original `dsh-fairy-zzz` bundle is still installed, uninstall it first (remove it from the profile's bundle list and delete `node_modules\dsh-fairy-zzz`), then install this package. If your profile patch already declares `preset-fairy` as an override (for example, to keep `inject: [ biliBasicCompactionPolicy ]`), leave that row alone rather than duplicating the full preset block. If you installed the `v1.1.0` GitHub Release as `dsh-fairy`, replace it with the renamed package `dsh-fairy-plugin` (npm package name or the `v1.1.1` Release tarball) so the profile does not reference both packages.
 
 > The plugin's own `cordis.patch.yml` also inserts `preset-fairy`, a **full-featured** "Fairy mode" agent preset (snarky AI tone, addresses you as "Master"). Its plugin list is aligned with DSH 0.4.1's agent mode (`ptc`): it ships the complete official toolset and context plugins — `run_code`, file/terminal/web tools, subagent and fork, `cua`, plan mode, compaction, todo, present, plugin manager and more — and only replaces `persona` with Fairy's character prompt. The legacy workflow engine and the `workflow-ptc` / `tool-workflow` plugins were removed in DSH 0.3.0, so this preset no longer references them and uses the built-in subagent/fork tools instead. After installing the plugin and restarting DSH, "Fairy 模式" shows up in the new-session mode picker. `presets/fairy-mode.patch.yml` is the standalone copy for people who want the persona without the skin; if you previously added `preset-fairy` by hand, remove the old block to avoid two presets with the same name.
 

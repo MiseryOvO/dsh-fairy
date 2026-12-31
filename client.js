@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-fairy',
+  id: 'dsh-fairy-plugin',
   factory(require) {
     const React = require('react')
     const h = React.createElement

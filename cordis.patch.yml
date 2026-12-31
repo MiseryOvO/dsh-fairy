@@ -4,7 +4,7 @@
 # 若你的 profile patch 里已经手写过 id: preset-fairy，请删掉那一段，否则会出现两份同名预设。
 - insert:
     - id: dsh-fairy-skin
-      name: 'dsh-fairy'
+      name: 'dsh-fairy-plugin'
 
 # 「Fairy 模式」agent 预设：保留 Fairy 人设，并叠加 DSH 0.4.1 智能体模式（ptc）的
 # 全部官方工具与上下文插件（含 run_code、子代理 / fork、cua、插件管理、快捷命令等）。

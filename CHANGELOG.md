@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-31
+
+ - The npm package name is `dsh-fairy-plugin`; the public `dsh-fairy` npm name belongs to another maintainer. The bundle module name and the client loader id now match that package name.
+- Kept the existing skin row id (`dsh-fairy-skin`), `/dsh-fairy/*` HTTP routes, locale/theme namespace and `fairy.zzz.*` localStorage keys so existing profile rows and browser preferences continue to work.
+- If you installed the 1.1.0 GitHub Release tarball or a local link as `dsh-fairy`, replace that install with `dsh-fairy-plugin` so the profile does not reference both packages.
+
 ## 1.1.0 — 2026-12-30
 
 - Initial release of `dsh-fairy`, a personal fork of `dsh-fairy-zzz@1.0.3` for DeepSeek Harness 0.4.1.

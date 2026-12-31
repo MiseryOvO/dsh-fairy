@@ -1,4 +1,4 @@
-﻿# Fairy Ⅲ — DSH 皮肤插件安装脚本
+# Fairy Ⅲ — DSH 皮肤插件安装脚本
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 #   .\install-windows.ps1 -ProfilePath "D:\dsh\profiles\web"
@@ -18,7 +18,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $srcDir = $here
-$pkgName = 'dsh-fairy'
+$pkgName = 'dsh-fairy-plugin'
 
 function Write-Step($msg) { Write-Host "  $msg" -ForegroundColor Cyan }
 function Write-Ok($msg) { Write-Host "  [OK] $msg" -ForegroundColor Green }
@@ -34,7 +34,7 @@ $base = Join-Path $env:USERPROFILE '.dsh\profiles'
 if (Test-Path $base) { $profileList = @(Get-ChildItem $base -Directory | ForEach-Object { $_.FullName }) }
 
 if (-not $ProfilePath) {
-  $already = @($profileList | Where-Object { Test-Path (Join-Path $_ 'node_modules\dsh-fairy') })
+  $already = @($profileList | Where-Object { Test-Path (Join-Path $_ "node_modules\$pkgName") })
   $withPatch = @($profileList | Where-Object { Test-Path (Join-Path $_ 'cordis.patch.yml') })
   if ($already.Count -ge 1) {
     $ProfilePath = $already[0]
@@ -60,7 +60,7 @@ if (-not (Test-Path $patchFile)) {
 
 Write-Step "profile : $ProfilePath"
 
-$destDir = Join-Path $ProfilePath ('node_modules\dsh-fairy')
+$destDir = Join-Path $ProfilePath ('node_modules\' + $pkgName)
 
 # ---------- 2. 卸载 ----------
 if ($Uninstall) {
@@ -113,7 +113,7 @@ if ($Uninstall) {
 }
 
 # ---------- 3. 复制插件 ----------
-if (-not (Test-Path $srcDir)) { throw "安装包不完整：缺少 dsh-fairy 目录" }
+if (-not (Test-Path $srcDir)) { throw "安装包不完整：找不到插件目录" }
 $parent = Split-Path -Parent $destDir
 if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
 if (Test-Path $destDir) {
